@@ -273,7 +273,15 @@ No dataset answer was read by an agent: `expected_contains` is used only by the 
 
 Hard parts and decisions I can explain:
 
-- Choosing rules over a model for the mandatory part, so the benchmark is deterministic and runs without a key; the cost is that extraction is a heuristic with known gaps.
-- Keeping the profile and the summary separate: the profile is the long-term truth, the summary only carries a thread forward, so recall never depends on a thread.
-- Making the offline answer depend only on the profile, so the recall score cannot be raised by echoing the question.
-- Reading the stored profile instead of trusting a green test run, which found bugs that the tests did not see.
+- **Rules instead of a model for the mandatory part.**
+  Extraction is rule-based, so the benchmark is deterministic and needs no API key.
+  The price is a heuristic with known gaps, which the limits section lists.
+- **Profile and summary kept apart.**
+  `User.md` is the long-term source of truth and the only thing a new thread reads.
+  The summary only carries one thread forward, so recall never depends on an old thread being alive.
+- **Answers built from the profile only.**
+  The offline reply lists the current value of each asked field and never repeats the question text.
+  A question that mentions an old city therefore cannot raise the recall score by echoing it.
+- **Reading the stored profile, not only the test result.**
+  A green test run still hid four wrong facts in `User.md`.
+  I found them by dumping the profile after each conversation, and I checked the fixes the same way.
