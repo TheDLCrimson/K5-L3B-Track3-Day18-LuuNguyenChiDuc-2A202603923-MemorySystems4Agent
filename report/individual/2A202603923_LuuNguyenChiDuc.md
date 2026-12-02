@@ -5,7 +5,7 @@
 - Họ và tên: Lưu Nguyễn Chí Đức (LuuNguyenChiDuc)
 - MSSV: 2A202603923
 - Link repo: https://github.com/TheDLCrimson/K5-L3B-Track3-Day18-LuuNguyenChiDuc-2A202603923-MemorySystems4Agent
-- Commit của code đã chạy: `COMMIT_HASH`, the commit that contains this code and the logs in `lab/results/`; a later commit only replaces this hash.
+- Commit của code đã chạy: `f6f4d9b`, the commit that contains this code and the logs in `lab/results/`; a later commit only replaces this hash.
 - Environment: Python 3.12.1, Windows 11, packages from `lab/config/requirements.txt` installed with `uv sync` in the shared course environment.
   The live bonus uses a separate `.venv` with `lab/config/requirements-live.txt`.
 
