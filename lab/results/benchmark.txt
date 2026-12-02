@@ -1,0 +1,16 @@
+## Standard benchmark: 10 conversations, 101 turns, 14 recall questions
+
+| Agent    |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline |                2664 |                     10935 |                      0 |               0.46 |                       0 |             0 |
+| Advanced |                2939 |                     23437 |                      1 |               4.96 |                     502 |             0 |
+
+## Long-context stress benchmark: 1 conversations, 16 turns, 3 recall questions
+
+| Agent    |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline |                2799 |                     22126 |                      0 |               0.5  |                       0 |             0 |
+| Advanced |                2905 |                      9182 |                      1 |               4.67 |                     540 |            13 |
+
+Quality = 4 x (expected strings found / expected) + 0.5 (real answer, no admission) + 0.5 (<= 60 tokens), capped at 5.
+Tokens use estimate_tokens (ceil(chars / 4)) for every counter; recall turns are included in every column.

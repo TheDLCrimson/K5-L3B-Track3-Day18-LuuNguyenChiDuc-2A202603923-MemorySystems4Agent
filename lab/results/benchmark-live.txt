@@ -1,0 +1,16 @@
+Live run: provider=openrouter, model=anthropic/claude-haiku-5.5
+
+## Live standard benchmark: 10 conversations, 101 turns, 14 recall questions
+
+| Agent    |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline |               12536 |                    150771 |                  0.143 |               1.08 |                       0 |             0 |
+| Advanced |               11754 |                    433837 |                  0.857 |               4.49 |                    1282 |            86 |
+
+## Live long-context stress benchmark: 1 conversations, 16 turns, 3 recall questions
+
+| Agent    |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions |
+|----------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|
+| Baseline |                5237 |                    111753 |                      0 |               0.67 |                       0 |             0 |
+| Advanced |                5504 |                    110786 |                      1 |               4.83 |                     731 |            15 |
+

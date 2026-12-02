@@ -1,0 +1,15 @@
+## B1 confidence threshold (synthetic hedged vs confirmed statements)
+
+| Setting                  |   Recall |   Answers with a wrong fact |   Profile bytes |
+|--------------------------|----------|-----------------------------|-----------------|
+| confidence_threshold=0.0 |      0.5 |                           1 |             133 |
+| confidence_threshold=0.7 |      1   |                           0 |             127 |
+
+## B2 memory decay (name, food, drink said once; location repeated; 12 filler turns)
+
+| Setting                  |   Recall |   Answers with a wrong fact |   Profile bytes |
+|--------------------------|----------|-----------------------------|-----------------|
+| decay off                |     1    |                           0 |             117 |
+| decay half_life=4 turns  |     0.25 |                           0 |              31 |
+| decay half_life=40 turns |     1    |                           0 |             117 |
+
